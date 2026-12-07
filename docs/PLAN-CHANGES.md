@@ -18,6 +18,14 @@ against an earlier decision. Back claims with current docs. Don't apply changes 
 
 ---
 
+## M1 session 1 — 2026-12-07 (small setup change)
+
+| Change | Why | Where |
+|---|---|---|
+| Merged branches are deleted without asking; other branches still need the developer's OK | The developer's instruction during M1 (D-021). Replaces "Ask before … deleting branches" for merged branches only | `CLAUDE.md` (Git workflow), `docs/DECISIONS.md` |
+
+---
+
 ## Pre-commit check — 2026-12-07 (before the first public commit)
 
 A check of the whole folder for anything private, outdated or missing before `git init` and the first push to a public repo. No secrets, keys, tokens or personal email addresses found; git already uses the GitHub noreply email.
