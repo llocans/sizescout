@@ -16,6 +16,8 @@ type Row = {
   ms?: number;
   kb?: number;
   finalUrl?: string;
+  /** Language and title: say what a store actually sent (a country page, a bot check…). */
+  page?: string;
   note: string;
 };
 
@@ -36,6 +38,25 @@ async function whereAreWe(): Promise<string> {
   }
 }
 
+function cleanText(raw: string): string {
+  const text = raw
+    .replace(/&amp;/g, "&")
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length > 90 ? `${text.slice(0, 90)}…` : text;
+}
+
+// Some shops set <title> only with JavaScript, so fall back to the link-preview title.
+function describePage(html: string): string {
+  const lang = /<html[^>]*\slang="([^"]*)"/i.exec(html)?.[1] ?? "?";
+  const title =
+    /<title[^>]*>([^<]*)<\/title>/i.exec(html)?.[1] ??
+    /<meta[^>]*property="og:title"[^>]*content="([^"]*)"/i.exec(html)?.[1];
+  return `lang=${lang} · title: ${title === undefined ? "(none)" : cleanText(title) || "(empty)"}`;
+}
+
 function rowFrom(kind: Row["kind"], url: string, outcome: FetchOutcome, level: Level, note: string): Row {
   if (outcome.kind === "network-error") return { kind, url, level, status: "—", ms: outcome.ms, note };
   if (outcome.kind === "redirect-not-followed") {
@@ -49,6 +70,7 @@ function rowFrom(kind: Row["kind"], url: string, outcome: FetchOutcome, level: L
     ms: outcome.ms,
     kb: Math.round(outcome.bytes / 1024),
     finalUrl: outcome.finalUrl !== url ? outcome.finalUrl : undefined,
+    page: outcome.contentType.includes("html") ? describePage(outcome.body) : undefined,
     note,
   };
 }
@@ -112,6 +134,7 @@ function printRows(store: Store, rows: Row[]): void {
       `  ${row.kind.padEnd(6)} ${row.status.padEnd(4)} ${ms.padStart(8)} ${kb.padStart(8)}  ${LEVEL_LABEL[row.level].padEnd(7)}  ${row.url}`,
     );
     if (row.finalUrl) console.log(`${" ".repeat(40)}→ ended at ${row.finalUrl}`);
+    if (row.page) console.log(`${" ".repeat(40)}${row.page}`);
     if (row.note) console.log(`${" ".repeat(40)}${row.note}`);
   }
 }
