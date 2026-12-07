@@ -59,4 +59,4 @@ Paldies,
 | Zalando | 2026-12-07 | | |
 | About You | 2026-12-07 | | |
 | Sports Direct | apply on Partnerize after M5 | | |
-| Sportland | | | |
+| Sportland | 2026-12-07 | | |
