@@ -37,7 +37,7 @@
 - [x] Run each promising spike **once from a GitHub Action** as well as from your laptop. Many stores block cloud servers, and the real collectors will run on GitHub Actions. Simplest setup: a workflow that runs on every push to a `spike/...` branch (a manual "Run workflow" button only appears once the file is on `main`). The repo is public, so the run's output is too: print product data only, never anything secret (Boozt: 2 of 10 Actions runs got through; Overkill: 3 of 3)
 - [x] If a good store blocks GitHub Actions, try the fallbacks in this order: (1) its affiliate feed, (2) a **scheduled job on your own Mac** (macOS `launchd` runs the collector every few hours from your home internet; the Mac must be awake at run time), (3) drop the store. Not a GitHub "self-hosted runner": GitHub advises against those on public repos, because a stranger's pull request could run code on your computer (Boozt → scheduled job on the Mac, built in M4; D-007)
 - [x] Check affiliate programs / official product feeds for each store (done 2026-12-07 from third-party listings; Latvia coverage mostly unconfirmed; no feed picked yet). If you pick a feed, read its terms: if it requires affiliate links, the site counts as commercial and Vercel's free plan no longer fits (PLAN §14). Decide hosting before M3
-- [ ] **Zalando and About You (decision gate before M3):** they block automated reading, so the only way in is their cooperation. Ask both whether a partner/affiliate program covers Latvia, whether the product feed has stock per size, and what a site needs for approval (Claude drafts, you send). If yes: include them properly. If no: stores that allow us + one-click links that open Zalando/About You pre-filtered, or rethink the idea (emails sent 2026-12-07, no reply yet; if still nothing on 2026-12-14, Claude drafts a follow-up)
+- [ ] **Zalando and About You (decision gate before M3):** they block automated reading, so the only way in is their cooperation. Ask both whether a partner/affiliate program covers Latvia, whether the product feed has stock per size, and what a site needs for approval (Claude drafts, you send). If yes: include them properly. If no: stores that allow us + one-click links that open Zalando/About You pre-filtered, or rethink the idea (emails sent 2026-12-07, no reply yet; if still nothing on 2026-12-14, Claude drafts a follow-up). Carried over: M1 finished without it, decided before M3 planning
 - [x] Decide the MVP stores by the numbers (how many New Balance styles each store has in stock in men's EU 47, and in one women's size) → write it in `DECISIONS.md` (D-007, 2026-12-07: Overkill + Boozt)
 
 **Done when:** 2–3 stores chosen, each with a spike script that gets real data, from your laptop and from where the collectors will run (GitHub Actions, or the chosen fallback).
@@ -69,6 +69,7 @@
 ## M3 — First slice: one store, end to end
 **Goal:** Real shoes from one real store, searchable on the website. Ugly is fine.
 **Start with:** plan mode → `/plan-milestone M3`
+**Before planning:** decide the Zalando / About You feed gate (carried over from M1, see PROGRESS → Open threads)
 
 - [ ] Two Supabase projects in Frankfurt, **dev** and **prod** (D-014), with the new publishable/secret API keys (D-011). Connect through the pooler, never the direct address (D-015)
 - [ ] Drizzle in `packages/db` (migrations folder `packages/db/migrations`), first migration applied to dev, then by hand to prod
@@ -189,5 +190,5 @@
 ## Idea parking lot
 > New ideas go here during a milestone instead of being built right away. Review them at `/finish-milestone`.
 
-- Let a search include the next size up (e.g. EU 47.5 when searching EU 47) as an opt-in. M1 counts: for New Balance, EU 47 (US 12.5) is a rare half size, and several stores stock many more pairs in 47.5 / 47½ (eapavi.lv 62 vs 7, Overkill 22 vs 4). Decide with the size logic in M3.
+- Let a search include the next size up (e.g. EU 47.5 when searching EU 47) as an opt-in. M1 counts: for New Balance, EU 47 (US 12.5) is a rare half size, and several stores stock many more pairs in 47.5 / 47½ (eapavi.lv 62 vs 7, Overkill 22 vs 4). Decide with the size logic in M4 (size tables).
 - Log in with a 6-digit email code instead of an email link (Supabase supports both). A code works the same on the website and in the phone app, and avoids "the link opened in the wrong browser" problems. Decide at M6.

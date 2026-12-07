@@ -83,4 +83,5 @@ pnpm workspaces + Turborepo · TypeScript (strict) · Next.js (App Router) + Rea
 ## Tracking
 - New decision → add an entry to `docs/DECISIONS.md`.
 - End of a session → `/wrap-up` updates `docs/PROGRESS.md`.
+- A pull request that finishes a milestone slice also updates `docs/PROGRESS.md` → Now (status, next step), so the status shown at session start stays current.
 - Roadmap checkboxes are ticked only when the item is really done and merged.
