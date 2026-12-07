@@ -23,6 +23,8 @@ export type FetchOutcome =
       ms: number;
       bytes: number;
       contentType: string;
+      /** A refusing server may say how long to wait (seconds or a date). */
+      retryAfter: string | undefined;
       body: string;
     }
   | { kind: "redirect-not-followed"; status: number; to: string; reason: string; ms: number }
@@ -116,6 +118,7 @@ export function createPoliteClient(options: PoliteOptions): PoliteClient {
           ms: elapsed(),
           bytes: buffer.byteLength,
           contentType: response.headers.get("content-type") ?? "",
+          retryAfter: response.headers.get("retry-after") ?? undefined,
           body: new TextDecoder().decode(buffer),
         };
       }
