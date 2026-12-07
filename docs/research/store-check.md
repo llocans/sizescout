@@ -30,7 +30,7 @@ Scores: 1 (bad) – 5 (great). **Ease** = how easy it is to read the data. **Siz
 | hhv.de | 1 | yes (EU sizes) | yes in product names (`M2002 REK`) | **JavaScript bot check** on list pages (laptop and Actions); robots.txt gets through | **no**: list page is a bot check, same as on the laptop ([run 1](https://github.com/llocans/sizescout/actions/runs/47843079969)) | robots: `/katalog/filter/` forbidden, `/en-LV/…/catalog/…` OK. Terms not read: the store blocks scripts | none found | not counted: blocks scripts | **Out**: a plain script can't read its lists |
 | Footshop (footshop.eu) | 1 | not checked | not checked | **blocked**: NB list 403, Cloudflare "Just a moment…" (laptop and Actions) | **no**: same 403 as on the laptop ([run 1](https://github.com/llocans/sizescout/actions/runs/47843079969)) | robots: `/api/` and `/graphql/` forbidden. Terms not read: the store blocks scripts | CJ (own page: up to 8%); feed unknown | not counted: blocks scripts | **Out**, unless a CJ feed turns up later |
 | Sneakersnstuff (Shopify) | 5 | yes: `available` per size; **US sizes** (women's as `W10`) | **yes**: SKU `U990GR7-4` = style code + size | 429 to `curl`, none to the Node script at 10 s pace | **yes** ([run 1](https://github.com/llocans/sizescout/actions/runs/47843079969), [run 2](https://github.com/llocans/sizescout/actions/runs/47843703871)) | robots OK (`products.json` allowed). Terms: **any use, copying or storing of content needs written consent** unless personal and non-commercial | CJ (active since Oct 2025), Daisycon (EU, USD) | **0** (US 12.5) / **20** (US 13: 16) | **Out for now**: no EU 47 stock and terms need consent. From the US it serves the US shop |
-| Overkill (Shopify) | 5 | yes: `available` per size; EU sizes; gender in tags | **yes**: product title is the style code (`U19065IC`) | 429 to `curl`, none to the Node script at 10 s pace | **yes** ([run 1](https://github.com/llocans/sizescout/actions/runs/47843079969), [run 2](https://github.com/llocans/sizescout/actions/runs/47843703871)) | robots OK (`products.json` allowed). Terms: purchase only; legal notice: no reuse of its images and texts without consent. Nothing on automated reading | Webgains (OVERKILL DE, 8%, third-party listing) | **4** / **83** (EU 47.5: 22) | **Shortlist #2.** Cleanest data; ships to Latvia (offers LAT / €) |
+| Overkill (Shopify) | 5 | yes: `available` per size; EU sizes; gender in tags | **yes**: product title is the style code (`U19065IC`); for the few titles that are model names, the code is a tag | 429 to `curl`, none to the Node script at 10 s pace (2 laptop + 3 Actions spike runs) | **yes**: spike 3 of 3 runs complete ([run 1](https://github.com/llocans/sizescout/actions/runs/47879884607), [run 2](https://github.com/llocans/sizescout/actions/runs/47880058338), [run 3](https://github.com/llocans/sizescout/actions/runs/47880207600)); probe 2 of 2 | robots OK (`products.json` allowed). Terms: purchase only; legal notice: no reuse of its images and texts without consent. Nothing on automated reading | Webgains (OVERKILL DE, 8%, third-party listing) | **4** / **84** (EU 47.5: 22) | **Shortlist #2.** Cleanest data; works from Actions; ships to Latvia (offers LAT / €). From the US, prices come without VAT (see notes) |
 | Andypola (Shopify) | 5 | yes (Shopify) | — | 429 to `curl`, none to the Node script at 10 s pace | **yes** ([run 1](https://github.com/llocans/sizescout/actions/runs/47843079969), [run 2](https://github.com/llocans/sizescout/actions/runs/47843703871)) | robots OK (`/search` forbidden). Terms not read: sells no New Balance | not checked: no NB | **0** / **0**: no New Balance | **Out for NB**: big-size specialist (EU 47–51) selling its own brands; its NB collection and vendor page are 404 |
 | Zalando (zalando.lv) | — | — | — | **blocked** (403, even robots.txt) | — | — | — | — | Exclude |
 | About You (aboutyou.lv) | 1 | unknown, because the list loads by JavaScript and its data address isn't known yet | unknown, same reason | blocked in smoke test (connection dropped); **re-check and probe 2026-12-07: answers 200** | **unclear**: answers 200, but from the US the page is smaller (196 KB vs 456 KB) and has no New Balance in it ([run 1](https://github.com/llocans/sizescout/actions/runs/47843079969), [run 2](https://github.com/llocans/sizescout/actions/runs/47843703871)) | robots: category + product pages OK, search forbidden, list pages 1–3 only. Terms: purchase only, nothing on automated access | FlexOffers (LT); on .lv only a creator program (no feed) | unknown: the size filter didn't open in the built-in browser; 252 NB men's shoes listed in total | **Gate**: feed reply pending (`feed-requests.md`). Not a spike candidate for now |
@@ -68,7 +68,7 @@ What it means: Sportland, eapavi.lv, Sneakersnstuff and Overkill work from GitHu
 |---|---|---|---|---|---|
 | Boozt | **31** | — | **101** | **0** (88 unisex, 13 men's models filed under women) | list-page data, all 5 pages of NB shoes per gender |
 | Sportland | **27** | — | **41** | **0** (27 unisex, 14 men's) | store's own brand + size filter (checked: every result in stock in that size) |
-| Overkill | **4** | EU 47.5: 22 | **83** | **0** (78 unisex, 5 other) | `products.json`, sizes marked available |
+| Overkill | **4** | EU 47.5: 22 | **83** (spike: 84, see Overkill notes) | **0** (78 unisex, 5 other) | `products.json`, sizes marked available |
 | eapavi.lv | **7** | EU 47½: 62 | **8** | **0** | page data, all 5 pages per gender, exact size label |
 | Sneakersnstuff | **0** (US 12.5) | US 13: 16 | **20** (unisex US 8.5) | **0** (women's sizes stop at W10) | `products.json`, sizes marked available |
 | About You | unknown | — | unknown | — | the size filter didn't open in the built-in browser (the page jumped to the footer each time); 252 NB men's shoes listed |
@@ -120,11 +120,25 @@ Terms were read on 2026-12-07 in the built-in browser. Quotes are kept short; th
 
 ### Overkill (overkillshop.com)
 - **Data source:** Shopify `products.json` (`/collections/new-balance/products.json`): every size with `available` true/false and the price. 117 NB products in one answer.
-- **Style code:** yes, the product title (`U19065IC`); it's also a tag. The SKU is Overkill's own number.
-- **Sizes:** EU with halves (46.5, 47, 47.5, 49); gender in tags (`Men`, `Women`); kids' sizes in the same collection (EU 22–35).
+- **Style code:** yes, the product title (`U19065IC`, `BB550HG1 "Syracuse"`); it's also a tag. A few titles are model names (`Gator Run`, `Allerdale`): then the code is the tag that also appears in the product address (`…-gator-run-ugtr5t9-dry-lime` → `UGTR5T9`). The SKU is Overkill's own number.
+- **Sizes:** EU with halves (46.5, 47, 47.5, 49); gender in tags (`Men`, `Women`, `Unisex`); kids' sizes in the same collection (EU 22–35, tag `Kids`). One size is written `45.` (a typo for 45).
 - **Terms:** [Terms of service](https://www.overkillshop.com/policies/terms-of-service) (updated 24.09.2025) cover buying only. The [legal notice](https://www.overkillshop.com/policies/legal-notice) says reusing its images, videos and texts is "not permitted without the express consent of the author". Nothing on automated reading.
-- **Problems:** `products.json` prices may not include VAT (161.67 in the data); check against the page in the spike. `curl` got 429, the Node script didn't.
-- **Spike:** slice 4 or 5 (see shortlist).
+- **Problems:** prices depend on the visitor's country (see the spike). `curl` got 429, the Node script didn't.
+- **Spike** (slice 4, `spikes/overkill/spike.ts`, 2026-12-07; Overkill took Sportland's place while Sportland waits for permission): reads robots.txt, the NB collection's `products.json?limit=250&page=1`, and one product page for a price check: 3 requests, 10 s apart, about 20 s. All 117 products come in one answer; a page shorter than 250 is the last, so it never asks for a second one. robots.txt allows all three (`Allow: /`; it forbids only filters, sorting, cart, checkout and account pages). Facts only: it never reads images or descriptions.
+  - **Who counts where:** men's = tag `Men` or unisex; women's = tag `Women` or unisex; unisex = a `U…` code or the tag `Unisex`. Kids' products (5, tag `Kids`) are left out. Two products have neither a gender tag nor a U… code (MR530EMA, MR530SG); neither is in stock in these sizes, and the spike lists such products as "not counted" if they are.
+  - **Women's EU 42 is 84, not 83.** The extra one is Allerdale (`UADWLWO`, tagged `Men` only). Its title is a model name, so slice 2, judging unisex by the title, didn't see its U… code. By the counting rules unisex counts in both, so 84 is right. All 84 are unisex (U… code or tag Unisex), as slice 2 found.
+  - **Prices depend on the visitor's country.** Shopify sets the price from the visitor's address, and `products.json` follows the same rule as the product page. From Latvia: URC562DO costs 151.50 €, and the page says "21% PVN included" (PVN = Latvian VAT). From the US (Actions): 125.21 €, without VAT (151.50 ÷ 1.21 = 125.21). So a collector on Actions reads prices without VAT; to show Latvian prices it has to add 21% or ask the shop for Latvian prices. **Question for M3.**
+  - **Sale prices:** `compare_at_price` holds the price before a reduction (U19068G9: 81.35 €, regular 141.34 €, from Latvia).
+  - **Laptop (LV), 2026-12-07, 2 runs:** men's EU 47 **4**, women's EU 42 **84**, men's EU 47.5 **22**; no refusals; about 21 s.
+  - **GitHub Actions (US), 2026-12-07, 3 runs** one after another, 17:32–17:34 UTC: all complete, no refusals, the same counts as the laptop.
+
+    | Run | Requests | Men's EU 47 | Women's EU 42 | Men's EU 47.5 | URC562DO price |
+    |---|---|---|---|---|---|
+    | [1](https://github.com/llocans/sizescout/actions/runs/47879884607) (push) | 3 | 4 | 84 | 22 | 125.21 € (no VAT) |
+    | [2](https://github.com/llocans/sizescout/actions/runs/47880058338) | 3 | 4 | 84 | 22 | 125.21 € |
+    | [3](https://github.com/llocans/sizescout/actions/runs/47880207600) | 3 | 4 | 84 | 22 | 125.21 € |
+
+  - **What it means:** Overkill can be read from GitHub Actions as it stands: 3 small requests a run, no bot check, the cleanest data on the shortlist. Its weak spot is the count: only 4 styles in men's EU 47, but 22 one size up (EU 47.5).
 
 ### Sportland (sportland.lv)
 - **Data source:** GraphQL data address (`/graphql`, GET). Each product carries the sizes in stock and out of stock, gender and price. Answers take ~14 s.
@@ -159,8 +173,8 @@ Terms were read on 2026-12-07 in the built-in browser. Quotes are kept short; th
 | # | Store | Men's EU 47 / women's EU 42 | Actions | Terms | Data | Spike |
 |---|---|---|---|---|---|---|
 | 1 | **Boozt** | 31 / 101 | unreliable (1 of 2) | silent | JSON in pages, EAN | slice 3 |
-| 2 | **Overkill** | 4 / 83 (47.5: 22) | yes | silent on reading; don't reuse images/texts | `products.json`, cleanest | slice 4 if Sportland waits, else 5 |
-| 3 | **Sportland** | 27 / 41 | yes | **forbids scripts** | GraphQL, slow | slice 4, only with written permission |
+| 2 | **Overkill** | 4 / 84 (47.5: 22) | yes (spike: 3 of 3 runs) | silent on reading; don't reuse images/texts | `products.json`, cleanest | slice 4 (Sportland waits) |
+| 3 | **Sportland** | 27 / 41 | yes | **forbids scripts** | GraphQL, slow | slice 5 (#5), only with written permission |
 | 4 | eapavi.lv (reserve) | 7 / 8 (47½: 62) | yes | commercial use needs consent | JavaScript page data | only if one above drops out |
 
 Out for now: Sneakersnstuff (no EU 47 stock, terms need consent), hhv.de and Footshop (block scripts), Andypola (no New Balance), About You (feed gate).
