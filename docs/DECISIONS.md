@@ -121,3 +121,14 @@
 - **Brand starting point for M5:** minimal and calm. A lowercase two-tone wordmark (`size` + `scout`), one simple icon (binoculars) in a rounded square that also works as the favicon and app icon, one accent color.
 - **Why:** The name ends up in the folder, the repo, the code's package names and the domain. Changing it later is tedious, and a good domain can be taken while we build. Nothing in the plan covered the name or a logo before.
 - **How to check a name:** says what the product does, still works if we add clothing later, easy to spell after hearing it, domain free (`.eu` fits an EU product; `.com` is mostly taken), no existing product with that name, no clash in an EU trademark search ([TMview](https://www.tmdn.org/tmview/)). No shoe-brand names in our name or logo.
+
+### D-019 — How M1 judges stores
+- **Date:** 2026-12-07
+- **Decision:**
+  - **The numbers:** for each store, count the **distinct New Balance styles** (colorways, not listings) in stock in **men's EU 47** (NB: US 12.5) and **women's EU 42** (NB women's: US 10.5). Unisex styles count in both. If a store only labels 46.5 / 47.5, count US 12.5 and note it.
+  - **Terms of service:** Claude quotes each store's wording on automated access (short quote, link, date read); the developer decides **per store**. No blanket rule.
+  - **Honest requests:** user agent `SizeScout-research/0.1 (+https://github.com/llocans/sizescout)`, at least 2 s between requests to one store, only addresses robots.txt allows, no logins.
+  - **Where spikes run:** on the laptop and on GitHub Actions, through one workflow (`.github/workflows/spike.yml`) that runs `spikes/<name>/spike.ts` on every push to a `spike/<name>` branch.
+- **Why:** The store choice should rest on a number, not a gut feeling (ROADMAP M1). Each visitor searches one size, but SizeScout serves men and women; a store strong in big men's sizes can be weak in big women's sizes, so we count one hard size of each. Store terms vary too much in wording and strength for one fixed rule; the developer wanted to judge each one. Counting styles rather than listings matches what a visitor sees as "different shoes".
+- **Considered:** Treating any "no automated access" clause as a no (safest, but could rule out most stores before we know their value); letting robots.txt alone decide (more legal risk); counting men's sizes only (hides how a store serves women); women's EU 43 (counts near zero everywhere, hard to compare) or EU 41.5 (too easy to find to say much).
+- **Revisit when:** slice 7 of M1 picks the stores (D-007), or if the counts turn out to be near zero everywhere.
