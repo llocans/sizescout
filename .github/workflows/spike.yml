@@ -1,0 +1,64 @@
+# Runs a throwaway spike (spikes/<name>/spike.ts) on GitHub's servers, to see whether
+# stores answer a cloud address the way they answer the laptop (M1, docs/plans/M1-store-check.md).
+# The repo is public, so this log is too: spikes print product data only, and this
+# workflow uses no secrets and may only read the code.
+name: Spike
+
+on:
+  push:
+    branches: ["spike/**"]
+  # The "Run workflow" button appears once this file is on main (re-checks in M3/M4).
+  workflow_dispatch:
+    inputs:
+      spike:
+        description: "Which spike to run: a folder name in spikes/ (for example: probe)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  # One run per branch at a time; a newer push waits instead of cutting a polite run short.
+  group: spike-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        # Pinned to a commit so a moved tag can't change what runs here.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+
+      - name: Pick the spike
+        id: pick
+        # Branch names and inputs go in through env, never straight into the script,
+        # so a strange name can't inject shell code.
+        env:
+          INPUT_SPIKE: ${{ inputs.spike }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          name="${INPUT_SPIKE:-${REF_NAME#spike/}}"
+          if [[ ! "$name" =~ ^[a-z0-9-]+$ ]]; then
+            echo "::error::A spike name may only hold lowercase letters, digits and dashes"
+            exit 1
+          fi
+          if [[ ! -f "spikes/$name/spike.ts" ]]; then
+            echo "::error::spikes/$name/spike.ts doesn't exist"
+            exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Run spikes/${{ steps.pick.outputs.name }}/spike.ts
+        env:
+          SPIKE: ${{ steps.pick.outputs.name }}
+        run: node "spikes/$SPIKE/spike.ts"
