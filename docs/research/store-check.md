@@ -143,10 +143,10 @@ Terms were read on 2026-12-07 in the built-in browser. Quotes are kept short; th
 Out for now: Sneakersnstuff (no EU 47 stock, terms need consent), hhv.de and Footshop (block scripts), Andypola (no New Balance), About You (feed gate).
 
 **Terms questions for the developer** (record the answers here):
-- **Boozt:** terms silent. Go ahead with polite reading? _(answer)_
-- **Overkill:** terms silent on reading; legal notice forbids reusing images and texts. Go ahead, showing only name, size, price, stock and a link? _(answer)_
-- **Sportland:** terms forbid scripts. Ask for written permission (Claude drafts the email), or drop? _(answer)_
-- **eapavi.lv (reserve):** commercial use needs consent. Go ahead while SizeScout is non-commercial, ask first, or drop? _(answer)_
+- **Boozt:** terms silent. Go ahead with polite reading? **Developer, 2026-12-07: go ahead** (pages only, our usual pace).
+- **Overkill:** terms silent on reading; legal notice forbids reusing images and texts. Go ahead, showing only name, size, price, stock and a link? **Developer, 2026-12-07: go ahead, facts only** (no images or descriptions; every result links to Overkill).
+- **Sportland:** terms forbid scripts. Ask for written permission (Claude drafts the email), or drop? **Developer, 2026-12-07: wants to keep Sportland.** Permission email drafted in `feed-requests.md` §4; final call pending.
+- **eapavi.lv (reserve):** commercial use needs consent. Go ahead while SizeScout is non-commercial, ask first, or drop? **Developer, 2026-12-07: ask first, only if it's needed** (stays reserve; permission email before any spike).
 
 ## Decision
 - **MVP stores:** _(2–3)_

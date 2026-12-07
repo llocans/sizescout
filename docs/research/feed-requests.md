@@ -38,9 +38,25 @@ Thanks,
 
 **Checked 2026-12-07:** Sports Direct publishes no affiliate email. Its affiliate page (`sportsdirect.com/creator`) only says to apply through **Partnerize**, an affiliate network, and mentions a product feed. sportsdirect.lv has no affiliate link at all. The program has separate versions for European markets, so Latvia may be covered. **Action:** apply on Partnerize once the site is live (M5 public preview). Applying means creating an account and accepting terms, so that's your job. Nothing to send now.
 
+## 4. Sportland: permission to read stock
+
+**To:** `klientu.serviss@sportland.lv` (the only contact address in its e-commerce terms; the email asks them to forward it)
+**Why:** Sportland's [e-commerce terms](https://sportland.lv/e-komercijas-noteikumi-un-nosacijumi) §12.1 (iii) forbid scripts, robots and crawlers on the site, and §11.1 asks for written approval before anyone uses its content. Sportland is on the M1 shortlist (27 New Balance styles in men's EU 47, 41 in women's EU 42), so we ask instead of reading anyway.
+**Subject:** Atļauja nolasīt preču pieejamību no sportland.lv
+
+Labdien!
+
+Esmu izstrādātājs no Latvijas un veidoju nelielu vietni, kurā var redzēt, kuri apavi konkrētā izmērā ir pieejami dažādos interneta veikalos. Tā domāta galvenokārt cilvēkiem ar lieliem izmēriem, piemēram, 47 un vairāk. Katrs rezultāts ved tieši uz veikala preces lapu.
+
+Jūsu noteikumu 12.1. punkts aizliedz skriptus, tāpēc jautāju iepriekš: vai drīkstu dažas reizes dienā automātiski nolasīt New Balance apavu nosaukumu, izmēru, cenu un pieejamību no sportland.lv? Bildes un aprakstus nekopētu. Ja šo jautājumu risina kāds cits, lūdzu, pārsūtiet.
+
+Paldies,
+[Vārds]
+
 ## Replies log
 | Store | Sent on | Reply on | Answer (short) |
 |---|---|---|---|
 | Zalando | 2026-12-07 | | |
 | About You | 2026-12-07 | | |
 | Sports Direct | apply on Partnerize after M5 | | |
+| Sportland | | | |
