@@ -3,22 +3,20 @@
 > Living status of the project. `/wrap-up` updates it at the end of each session. The session-start hook shows the "Now" section to Claude automatically, so keep it short and current.
 
 ## Now
-- **Milestone:** M2 — Foundation (not planned yet)
-- **Status:** not started. M1 finished 2026-12-07 (PRs #8, #9, #11–#13): MVP stores **Overkill + Boozt** (D-007); Boozt runs as a scheduled job on the Mac (built in M4) because it blocks GitHub Actions
-- **Next step:** plan mode → `/plan-milestone M2`, in a new chat
-- **Blockers:** none. Waiting on replies: Sportland (permission), Zalando and About You (feeds). The feed gate is decided before M3 planning, not M2
+- **Status:** **project stopped 2026-12-07 after M1** (D-022). The big stores (Zalando, About You, Sports Direct, Sportland) are out of reach, and without them the idea has no real use
+- **Next step:** none
+- **Blockers:** none
 
 ## Open threads
-> Things started but not finished, or questions waiting for an answer. Work them in this order.
-
-1. **Sportland permission: email sent 2026-12-07, waiting for the reply** (`docs/research/feed-requests.md` §4; log the reply there). Its terms forbid scripts, so nothing runs against Sportland before a written yes. A yes makes it store #3, added with `/new-store sportland` in M4 (D-007).
-2. **Feed emails to Zalando and About You: sent 2026-12-07, waiting for replies** (log them in `docs/research/feed-requests.md`). No reply by 2026-12-14 → Claude drafts a short follow-up for the developer to send (carried over from M1; M1 finished without it). Sports Direct has no email: apply on Partnerize once the M5 preview is live.
-3. **Decision gate before M3:** with access → include blocked stores via feeds (note: feeds usually require affiliate links → commercial → Vercel Pro or another host). Without → stores that allow us + one-click pre-filtered links to the blocked stores, or rethink the idea. Options laid out in `scraping-tools.md` §5.
-4. **Then discuss** (the developer's list): (a) the developer's own skills/mods that could help, (b) other key things missing or needing attention.
-5. **Optional:** `/finish-milestone` for M0 (writes the M0 note in `docs/LEARNING.md`). Skipped so far.
+> None. The replies from Sportland, Zalando and About You need no action; the 2026-12-14 follow-up is cancelled.
 
 ## Session log
 > Newest first. 3–6 short lines per session: what was done, what was learned, what's next.
+
+### 2026-12-07 — Project stopped
+- Looked honestly at M1's result: the big stores are realistically out, and what's left (Boozt from the Mac, Overkill with 4 styles in EU 47) isn't worth using.
+- Decided to stop the project (D-022), not build a smaller version or a learning-only version.
+- Next: nothing. Pending store replies need no action.
 
 ### 2026-12-07 — M1 slices 3–7: Boozt, Overkill, the pick; M1 finished
 - Slice 3 (PR #11): Boozt spike reads the JSON inside its list pages: 31 / 101 from the laptop, but Boozt's Cloudflare bot check refused 8 of 10 GitHub Actions runs, even at a 10 s pace.
