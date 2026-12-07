@@ -44,9 +44,12 @@
 - **Why:** Email works without an app and is much simpler to build first.
 
 ### D-007 — MVP stores
-- **Date:** _(decide at the end of M1)_
-- **Decision:** _which 2–3 stores_
-- **Why:** _see `docs/research/store-check.md`_
+- **Date:** 2026-12-07
+- **Decision:** The MVP starts with **Overkill** and **Boozt**. Overkill's collector runs on GitHub Actions and is built first (M3). Boozt's collector runs as a scheduled job on the developer's Mac (`launchd`, from the home connection; built in M4), because Boozt's Cloudflare bot check refuses GitHub Actions. **Sportland** becomes the third store only once it agrees in writing; **eapavi.lv** stays reserve (permission first).
+- **Why:** By the M1 counts (D-019, men's EU 47 / women's EU 42): Boozt has by far the most stock (31 / 101), and its laptop runs all worked. Overkill (4 / 84, and 22 in EU 47.5) has the cleanest data (Shopify `products.json`) and worked in 3 of 3 Actions runs. Neither store's terms forbid polite reading (D-020). Sportland (27 / 41) and eapavi.lv (7 / 8) need permission first. Comparison table: `docs/research/store-check.md`.
+- **Considered:** Dropping Boozt because it blocks GitHub Actions (it is the main source of EU 47 stock, and the Mac job works today). Waiting for Sportland before picking (a yes is uncertain, and two stores meet M1's "2–3"). Reading Sportland despite its terms (ruled out in D-020).
+- **Watch out:** the Mac must be awake at Boozt's run times. From a US runner, Overkill's prices come without VAT (125.21 € instead of 151.50 € with Latvian VAT), so M3 decides how to show Latvian prices.
+- **Revisit when:** Sportland or eapavi.lv agree; Boozt lets our named script through or a Boozt feed opens (either can replace the Mac job); the Zalando / About You feed gate opens (decided before M3).
 
 ### D-008 — Public GitHub repository
 - **Date:** 2026-12-07

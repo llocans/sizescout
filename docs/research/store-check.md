@@ -196,7 +196,7 @@ The four shortlisted stores side by side. Counts: distinct NB styles in stock (D
 | **Sportland** | 27 / 41 | — | yes (probe) | yes (probe, 2 of 2) | **no script without a written yes**; email drafted, not sent | yes, SKU | GraphQL, answers take about 14 s | Sportland's written yes |
 | eapavi.lv (reserve) | 7 / 8 | EU 47½: 62 | yes (probe) | yes (probe, 2 of 2) | ask first: commercial use needs consent | yes, in the product name | data in JavaScript (`window.__NUXT__`), harder to read | a permission email, then a spike |
 
-## Proposal (Claude, 2026-12-07; the developer picks)
+## Proposal (Claude, 2026-12-07; accepted by the developer the same day)
 - **MVP stores: Boozt + Overkill.** Sportland becomes the third only with its written yes; without one, two stores are within M1's "2–3".
   - **Boozt** has by far the most stock (31 / 101), the reason SizeScout is useful for EU 47 at all. It can't be read from GitHub Actions, so its fallback is the **Mac job** (`launchd`, built in M4; the laptop already works). Asking Boozt to let our named script through can run alongside; a feed can replace the Mac job later.
   - **Overkill** works from GitHub Actions as it stands and has the cleanest data. Few men's EU 47 (4), but 22 one size up and 84 in women's EU 42. It is the natural first collector in M3.
@@ -205,8 +205,8 @@ The four shortlisted stores side by side. Counts: distinct NB styles in stock (D
 - **Gate:** Zalando and About You haven't replied (asked 2026-12-07). If still nothing by 2026-12-14, Claude drafts a short follow-up for the developer to send.
 
 ## Decision
-- **MVP stores:** _(2–3)_
-- **Next candidates:**
-- **Excluded and why:**
-
-→ Copy the decision into `docs/DECISIONS.md` as D-007.
+Developer, 2026-12-07; written down as **D-007** in `docs/DECISIONS.md`.
+- **MVP stores:** **Overkill** (collector on GitHub Actions, built first in M3) and **Boozt** (collector as a scheduled job on the Mac, M4, because Boozt blocks GitHub Actions).
+- **Next candidates:** Sportland (only after a written yes; email drafted in `feed-requests.md` §4, not sent yet), eapavi.lv (permission email first).
+- **Excluded and why:** as in the proposal above.
+- **Feed gate:** Zalando and About You asked 2026-12-07, no reply yet (`feed-requests.md`). Decided before M3 planning; if still nothing on 2026-12-14, Claude drafts a short follow-up for the developer to send.
