@@ -18,6 +18,21 @@ against an earlier decision. Back claims with current docs. Don't apply changes 
 
 ---
 
+## M1 finish — 2026-12-07 (light review, `/finish-milestone` step 4)
+
+| Change | Why | Where |
+|---|---|---|
+| A pull request that finishes a milestone slice also updates `docs/PROGRESS.md` → Now | During M1 the session-start status said "next step: slice 3" all through slices 4 and 7: only `/wrap-up` updated it, and the slices ran in separate sessions | `CLAUDE.md` (Tracking) |
+| Merging: Claude asks "Merge #N?" and merges with `gh pr merge` on the developer's yes | The developer's instruction during M1; the M1 plan said "Merging stays with the developer" | `docs/plans/M1-store-check.md` (Approach), applied in PR #12 |
+| M1 finished with the Zalando / About You feed gate still waiting: its status (asked 2026-12-07, no reply) counts as recorded; the 2026-12-14 follow-up and the gate decision are open threads, due before M3 planning | The developer's choice: M2 doesn't need the gate, and the emails were sent the same day | `docs/plans/M1-store-check.md`, ROADMAP M1 and M3, PROGRESS |
+
+### Looked at and declined
+| Suggestion | Why not |
+|---|---|
+| Add a terms-of-service check to the collector-builder agent's investigate run: it checks only robots.txt, and slice 1 probed Sportland before anyone read its terms (which forbid scripts) | Declined by the developer at the M1 finish. Raise again only with new evidence, e.g. a store added in M3/M4 without its terms being read first |
+
+---
+
 ## M1 session 1 — 2026-12-07 (small setup change)
 
 | Change | Why | Where |
@@ -194,7 +209,7 @@ A clean chat reviewed the whole kit (docs + `.claude`) against current docs. Fac
 | Supabase's exact free-plan email/rate limits (sources disagree on numbers) | M6 |
 | Whether `Bash(pnpm --filter * test)` style rules match as expected (wildcard in the middle is documented, not yet tried here) | First time Claude runs a per-package script in M2; if it still asks, adjust the rule |
 | ~~Vercel's supported Node versions match `.nvmrc` (26)~~ **Resolved 2026-12-07:** Vercel lists 26.x (default for new projects) | — |
-| GitHub Actions minutes and IP blocking per store | M1 spikes |
+| ~~GitHub Actions minutes and IP blocking per store~~ **Resolved 2026-12-07 (M1):** Boozt's Cloudflare bot check refuses GitHub Actions (8 of 10 runs), so it runs as a Mac job (D-007); Overkill, Sportland and eapavi.lv answer Actions. A spike run takes about a minute, and a public repo pays nothing for Actions minutes (D-008) | — |
 
 ### Sources used
 - Claude Code docs: [hooks](https://code.claude.com/docs/en/hooks.md), [hooks guide](https://code.claude.com/docs/en/hooks-guide.md), [skills](https://code.claude.com/docs/en/skills.md), [subagents](https://code.claude.com/docs/en/sub-agents.md), [commands](https://code.claude.com/docs/en/commands.md), [permissions](https://code.claude.com/docs/en/permissions.md), [settings](https://code.claude.com/docs/en/settings.md)

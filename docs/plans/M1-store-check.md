@@ -10,7 +10,7 @@ We know which stores give us New Balance stock per size, from where our collecto
 - [x] 2–3 MVP stores chosen and written down as **D-007**, based on the counts (NB styles in stock in men's EU 47 and women's EU 42) (2026-12-07: Overkill + Boozt)
 - [x] Each chosen store has `spikes/<store>/spike.ts` that prints real data (name, style code, size, price, in stock) plus the two counts (PRs #11, #12)
 - [x] Each chosen store's spike works from the laptop **and** from GitHub Actions, or, if Actions is blocked, the fallback is chosen and written down (Overkill: Actions 3 of 3; Boozt: fallback = Mac job, D-007)
-- [ ] Zalando / About You gate: status recorded (replies logged, or a follow-up sent). The gate itself is decided before M3 planning, not in M1. Status 2026-12-07: asked, no reply yet; follow-up on 2026-12-14 if still nothing.
+- [x] Zalando / About You gate: status recorded (replies logged, or a follow-up sent). The gate itself is decided before M3 planning, not in M1. Status 2026-12-07: asked, no reply yet; follow-up on 2026-12-14 if still nothing. The developer counted this as recorded at the M1 finish; the follow-up and the gate moved to PROGRESS → Open threads.
 
 ## Approach
 - **Claude does the research and writes the spikes; the developer decides** three things: the shortlist, each store's terms-of-service question, and the final pick.

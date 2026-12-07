@@ -3,22 +3,29 @@
 > Living status of the project. `/wrap-up` updates it at the end of each session. The session-start hook shows the "Now" section to Claude automatically, so keep it short and current.
 
 ## Now
-- **Milestone:** M1 — Store check (plan: `docs/plans/M1-store-check.md`, issues #1–#6, label `M1`)
-- **Status:** in progress since 2026-12-07; session 1 of 3 done (slices 1–2 merged: PRs #8, #9). Hard stop 2026-12-14. Shortlist: **Boozt, Overkill, Sportland** (only with permission), eapavi.lv as reserve (D-020). Waiting for feed replies from Zalando and About You (sent 2026-12-07)
-- **Next step:** **slice 3** (issue #3, branch `spike/boozt`) in a new chat: `spikes/boozt/spike.ts` reads Boozt's NB list pages (JSON inside the page; `/api/` is forbidden) and prints name, style code, size, price, stock + both counts. Run it from Actions several times: one of two probe runs got a Cloudflare 429.
-- **Blockers:** none. Sportland's spike waits for its permission (email drafted, not sent yet). M3+ depends on the feed answers (decision gate)
+- **Milestone:** M2 — Foundation (not planned yet)
+- **Status:** not started. M1 finished 2026-12-07 (PRs #8, #9, #11–#13): MVP stores **Overkill + Boozt** (D-007); Boozt runs as a scheduled job on the Mac (built in M4) because it blocks GitHub Actions
+- **Next step:** plan mode → `/plan-milestone M2`, in a new chat
+- **Blockers:** none. Waiting on replies: Sportland (permission), Zalando and About You (feeds). The feed gate is decided before M3 planning, not M2
 
 ## Open threads
 > Things started but not finished, or questions waiting for an answer. Work them in this order.
 
-1. **Sportland permission email: drafted, the developer sends it** (`docs/research/feed-requests.md` §4, in Latvian, to `klientu.serviss@sportland.lv`). Its terms forbid scripts, so no Sportland spike before a written yes. Log the reply in the same file. Issue #2 stays open until this is settled. Meanwhile slice 4 = Overkill; slice 5 = Sportland if it says yes, else eapavi.lv (permission email first, D-020) or nothing.
-2. **Feed emails to Zalando and About You: sent 2026-12-07, waiting for replies** (log them in `docs/research/feed-requests.md`). No reply by 2026-12-14 → Claude drafts a short follow-up (M1 slice 7, issue #6). Sports Direct has no email: apply on Partnerize once the M5 preview is live.
+1. **Sportland permission: email sent 2026-12-07, waiting for the reply** (`docs/research/feed-requests.md` §4; log the reply there). Its terms forbid scripts, so nothing runs against Sportland before a written yes. A yes makes it store #3, added with `/new-store sportland` in M4 (D-007).
+2. **Feed emails to Zalando and About You: sent 2026-12-07, waiting for replies** (log them in `docs/research/feed-requests.md`). No reply by 2026-12-14 → Claude drafts a short follow-up for the developer to send (carried over from M1; M1 finished without it). Sports Direct has no email: apply on Partnerize once the M5 preview is live.
 3. **Decision gate before M3:** with access → include blocked stores via feeds (note: feeds usually require affiliate links → commercial → Vercel Pro or another host). Without → stores that allow us + one-click pre-filtered links to the blocked stores, or rethink the idea. Options laid out in `scraping-tools.md` §5.
 4. **Then discuss** (the developer's list): (a) the developer's own skills/mods that could help, (b) other key things missing or needing attention.
 5. **Optional:** `/finish-milestone` for M0 (writes the M0 note in `docs/LEARNING.md`). Skipped so far.
 
 ## Session log
 > Newest first. 3–6 short lines per session: what was done, what was learned, what's next.
+
+### 2026-12-07 — M1 slices 3–7: Boozt, Overkill, the pick; M1 finished
+- Slice 3 (PR #11): Boozt spike reads the JSON inside its list pages: 31 / 101 from the laptop, but Boozt's Cloudflare bot check refused 8 of 10 GitHub Actions runs, even at a 10 s pace.
+- Slice 4 (PR #12): Overkill took Sportland's slot. Shopify `products.json`: 4 / 84 (22 in EU 47.5), 3 of 3 Actions runs fine. Prices follow the visitor's country: from the US without VAT (an M3 question). Slice 2's 83 was really 84: one unisex code sat only in the tags.
+- Slice 7 (PR #13): MVP stores **Overkill + Boozt** (D-007); Boozt runs as a Mac job (M4); Sportland only after its written yes (email sent today).
+- M1 finished with the feed gate still waiting (follow-up 2026-12-14). Learning note written; a slice's pull request now also updates PROGRESS → Now (CLAUDE.md).
+- Next: plan M2 in a new chat.
 
 ### 2026-12-07 — M1 slices 1–2: probe and shortlist
 - Slice 1 (PR #8): `spikes/probe/spike.ts`, shared `spikes/lib/` (polite client, robots.txt reader) and `.github/workflows/spike.yml`. Code review found redirects skipped robots.txt and the pause; fixed. From GitHub Actions (US): Sportland, eapavi.lv, Sneakersnstuff, Overkill work; **Boozt refused 1 of 2 runs** (Cloudflare 429); hhv.de and Footshop block scripts everywhere; About You sends US visitors a different page.
