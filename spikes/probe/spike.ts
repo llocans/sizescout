@@ -5,6 +5,7 @@
 
 import { createPoliteClient, USER_AGENT, type FetchOutcome } from "../lib/polite.ts";
 import { allowEverything, parseRobots, type RobotsPolicy } from "../lib/robots.ts";
+import { whereAreWe } from "../lib/where.ts";
 import { readOutcome, type Level } from "./block-signs.ts";
 import { STORES, type Store, type Target } from "./stores.ts";
 
@@ -22,21 +23,6 @@ type Row = {
 };
 
 const ROBOTS_NAME = "SizeScout-research";
-
-async function whereAreWe(): Promise<string> {
-  const place = process.env.GITHUB_ACTIONS === "true" ? "GitHub Actions" : "laptop";
-  // Only the country code, never the address: it explains country redirects.
-  try {
-    const response = await fetch("https://www.cloudflare.com/cdn-cgi/trace", {
-      headers: { "user-agent": USER_AGENT },
-      signal: AbortSignal.timeout(10_000),
-    });
-    const country = /^loc=(\w+)$/m.exec(await response.text())?.[1] ?? "unknown";
-    return `${place}, country ${country}`;
-  } catch (error) {
-    return `${place}, country unknown (${error instanceof Error ? error.message : String(error)})`;
-  }
-}
 
 function cleanText(raw: string): string {
   const text = raw
