@@ -5,18 +5,16 @@
 ## Now
 - **Milestone:** M1 — Store check (plan: `docs/plans/M1-store-check.md`, issues #1–#6, label `M1`)
 - **Status:** in progress since 2026-12-07. Plan approved; timebox 3 working sessions, hard stop 2026-12-14. Waiting for feed replies from Zalando and About You (sent 2026-12-07)
-- **Next step:** merge the `docs: plan M1` pull request, then **slice 1** (issue #1, branch `spike/probe`) in a new chat: can the candidate stores be reached from GitHub Actions?
+- **Next step:** merge PR #7 (`docs: plan M1`), then **slice 1** (issue #1, branch `spike/probe`) in a new chat: can the candidate stores be reached from GitHub Actions?
 - **Blockers:** none. M3+ depends on the feed answers (decision gate)
 
 ## Open threads
 > Things started but not finished, or questions waiting for an answer. Work them in this order.
 
-1. ~~Check web-scraping skills, agents and libraries~~ **Done 2026-12-07** → `docs/research/scraping-tools.md`. No plugin or library legitimately opens the blocked stores; plain `fetch` + a small polite-fetch helper is enough for the open ones. New: Sports Direct has an official affiliate program with a product feed (Partnerize); About You answered our script on re-check (re-test in M1).
-2. **Emails ready** → `docs/research/feed-requests.md` (contacts checked 2026-12-07). **Developer: send the Zalando and About You emails.** Sports Direct has no email: apply on Partnerize once the M5 preview is live.
-3. **Decision gate before M3:** with access → include blocked stores via feeds (note: feeds usually require affiliate links → commercial → Vercel Pro or another host). Without → stores that allow us + one-click pre-filtered links to the blocked stores, or rethink the idea. Options laid out in `scraping-tools.md` §5.
-4. ~~Milestone walkthrough~~ **Done 2026-12-07** (M0–M8; see `docs/PLAN-CHANGES.md` → Walkthrough notes).
-5. **Then discuss** (the developer's list): (a) the developer's own skills/mods that could help, (b) other key things missing or needing attention.
-6. ~~Developer's actions~~ **Done 2026-12-07:** private commit email on; `sizescout.eu` bought at Porkbun (owner details hidden in the public WHOIS). M0's git/GitHub part done the same day.
+1. **Feed emails to Zalando and About You: sent 2026-12-07, waiting for replies** (log them in `docs/research/feed-requests.md`). No reply by 2026-12-14 → Claude drafts a short follow-up (M1 slice 7, issue #6). Sports Direct has no email: apply on Partnerize once the M5 preview is live.
+2. **Decision gate before M3:** with access → include blocked stores via feeds (note: feeds usually require affiliate links → commercial → Vercel Pro or another host). Without → stores that allow us + one-click pre-filtered links to the blocked stores, or rethink the idea. Options laid out in `scraping-tools.md` §5.
+3. **Then discuss** (the developer's list): (a) the developer's own skills/mods that could help, (b) other key things missing or needing attention.
+4. **Optional:** `/finish-milestone` for M0 (writes the M0 note in `docs/LEARNING.md`). Skipped so far.
 
 ## Session log
 > Newest first. 3–6 short lines per session: what was done, what was learned, what's next.
@@ -24,7 +22,8 @@
 ### 2026-12-07 — M1 planned
 - `/plan-milestone M1`: 7 slices (probe from GitHub Actions first, then desk research + shortlist, one spike per store, then the pick). Plan in `docs/plans/M1-store-check.md`; issues #1–#6 with label `M1` (slice 6 gets an issue only if the shortlist has 4 stores).
 - Developer's choices: store terms decided per store; women's EU 42 counted next to men's EU 47 (D-019); Claude may push M1 branches, create issues and open PRs without asking (merging stays with the developer).
-- Next: merge the plan PR, then slice 1 in a fresh chat.
+- Learned: `gh`'s login has GitHub's `workflow` permission, but git pushes use the login saved in the macOS keychain. If slice 1's first push of a workflow file is refused, `gh auth setup-git` fixes it. Open threads tidied (finished ones removed; feed emails marked as sent).
+- Next: merge PR #7, then slice 1 in a fresh chat.
 
 ### 2026-12-07 — Pre-commit check, domain, first push
 - Checked every file before going public: no secrets; `.gitignore` now also skips Claude Code's local files; START-HERE removed; D-017 reworded ("developer leads, Claude implements"); city name removed from research notes.
