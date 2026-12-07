@@ -19,7 +19,7 @@ We know which stores give us New Balance stock per size, from where our collecto
 - **Polite, honest requests:** user agent `SizeScout-research/0.1 (+https://github.com/llocans/sizescout)`, at least 2 s between requests to the same store (10 s for Shopify shops, which answered 429 before), only addresses `robots.txt` allows, no logins, stop after repeated errors. We never disguise the script or get around a block.
 - **One workflow for all spikes:** `.github/workflows/spike.yml` runs on every push to a `spike/<name>` branch and runs `spikes/<name>/spike.ts`. After it's merged to `main` it also gets a "Run workflow" button (handy for re-checks in M3/M4). It has read-only permissions and uses no secrets. The repo is public, so the log is too: print product data only.
 - **Branches:** `spike/<name>` for slices that run code on Actions (ROADMAP M1 asks for this; an M1-only exception to CLAUDE.md's prefixes), `docs/...` for research-only slices.
-- **Go-aheads for M1** (the developer's answer, 2026-12-07): Claude may push M1 branches (never `main`), create the `M1` label and issues, and open pull requests without asking each time. Merging stays with the developer.
+- **Go-aheads for M1** (the developer's answer, 2026-12-07): Claude may push M1 branches (never `main`), create the `M1` label and issues, and open pull requests without asking each time. Merging: Claude asks "Merge #N?" and, on the developer's yes for that pull request, merges it with `gh pr merge` (developer, 2026-12-07).
 - **How we count** (the numbers the decision rests on, D-019):
   - Count **distinct styles** (colorways), not listings, in stock in that size.
   - **Men's EU 47** as the store labels it (NB chart: US 12.5). If a store only shows 46.5 / 47.5, count US 12.5 and note it.
@@ -59,7 +59,7 @@ We know which stores give us New Balance stock per size, from where our collecto
 ### Slice 4 — Spike: Sportland  · Issue #4
 - **What / files / tests / done when:** as slice 3, for Sportland (Magento shop with a GraphQL data address; note how it writes sizes, it showed 46.5 / 47.5).
 - **Branch:** `spike/sportland`
-- *Same "next on the shortlist" rule.*
+- *Same "next on the shortlist" rule.* 2026-12-07: Sportland waits for written permission, so Overkill (shortlist #2) took this slice (`spike/overkill`, closes #4). If Sportland agrees, its spike becomes slice 5 (#5).
 
 ### Slice 5 — Spike: third store from the shortlist  · Issue #5
 - **What / files / tests / done when:** as slice 3, for the shortlist's #3 (About You if its terms and data address allow; otherwise the best of eapavi.lv, hhv.de, Andypola…). If the only way in is a real browser (Playwright), that's a new dependency: **ask first**, and it scores lower.
