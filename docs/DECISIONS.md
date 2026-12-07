@@ -148,3 +148,10 @@
 - **Decision:** When a branch is merged into `main` and won't be used again, Claude deletes it locally and on GitHub without asking. Branches with unmerged work, or an unclear future, still need the developer's OK. Pushing and merging stay as before (ask; M1 branches may be pushed without asking).
 - **Why:** The developer's instruction: merged branches are clutter, and asking each time adds nothing.
 - **Considered:** Keeping CLAUDE.md's "ask before deleting branches" for every branch.
+
+### D-022 — The project stops after M1
+- **Date:** 2026-12-07
+- **Decision:** SizeScout stops here. No M2, not even as a smaller version or a learning exercise.
+- **Why:** The idea only works if the big stores are in it: that's where people in the Baltics buy shoes and where the stock in rare sizes is. Zalando, About You and Sports Direct block automated reading, and Sportland's terms forbid it. Getting their feeds would need a brand-new solo site to be approved by big retailers' affiliate programs, which is unrealistic. What's left (Boozt from the Mac, Overkill with 4 styles in EU 47) gives nobody a reason to use it over Boozt's own size filter. The developer doesn't want to build a product with no real use.
+- **Considered:** Waiting for the feed replies; a smaller tool with the readable stores plus pre-filtered links to the big ones; many small Shopify shops; building it only to learn. All rejected: none brings back the "check every store" promise the idea depends on.
+- **Revisit when:** a big store offers real access to its stock data. Not expected.
