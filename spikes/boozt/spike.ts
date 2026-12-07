@@ -31,7 +31,8 @@ type SearchResult = {
   problem: string | undefined;
 };
 
-const client = createPoliteClient({ minGapMs: 2_000 });
+// 10 s, not our usual 2 s: at 2 s, Cloudflare refused 3 of 5 Actions runs after 2–4 pages.
+const client = createPoliteClient({ minGapMs: 10_000 });
 let robots: RobotsPolicy | undefined;
 let requests = 0;
 
@@ -39,7 +40,18 @@ function describeFailure(outcome: FetchOutcome): string {
   if (outcome.kind === "network-error") return `network error: ${outcome.message}`;
   if (outcome.kind === "redirect-not-followed") return `${outcome.status} redirect to ${outcome.to} (${outcome.reason})`;
   const title = /<title[^>]*>([^<]*)<\/title>/i.exec(outcome.body)?.[1]?.trim();
-  return `HTTP ${outcome.status}${title ? ` · page title: ${title}` : ""}`;
+  const wait = outcome.retryAfter ? ` · Retry-After: ${outcome.retryAfter}` : "";
+  return `HTTP ${outcome.status}${title ? ` · page title: ${title}` : ""}${wait} · page says: ${visibleText(outcome.body)}`;
+}
+
+// The refusal page's own words, short: they may say why (rate limit, bot check, ban).
+function visibleText(html: string): string {
+  const text = html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length > 300 ? `${text.slice(0, 300)}…` : text || "(nothing)";
 }
 
 async function fetchPage(url: string): Promise<{ page?: ListPage; problem?: string }> {
