@@ -1,5 +1,7 @@
 # SizeScout — rules for Claude
 
+> **Project stopped 2026-12-07 after M1 (D-022 in `docs/DECISIONS.md`).** Don't suggest or start milestone work (M2 and on). The rules below describe how the project was meant to run.
+
 SizeScout is a size-first shoe finder: pick brand + size (optionally a model), see only what's in stock in that size across online stores, and get alerts when it appears or gets cheaper.
 
 The developer builds this as a solo project to grow as a full-stack developer. **Teaching matters as much as shipping.**

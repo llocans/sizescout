@@ -1,5 +1,7 @@
 # SizeScout — Project Plan
 
+> **Project stopped 2026-12-07 after M1 (D-022 in `docs/DECISIONS.md`).** This plan was not carried out beyond M1.
+
 > The "what and why" of the project. Changes rarely. For *where we are now*, see `PROGRESS.md`. For *what comes next*, see `ROADMAP.md`.
 
 ---
