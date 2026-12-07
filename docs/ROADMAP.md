@@ -188,4 +188,5 @@
 ## Idea parking lot
 > New ideas go here during a milestone instead of being built right away. Review them at `/finish-milestone`.
 
+- Let a search include the next size up (e.g. EU 47.5 when searching EU 47) as an opt-in. M1 counts: for New Balance, EU 47 (US 12.5) is a rare half size, and several stores stock many more pairs in 47.5 / 47½ (eapavi.lv 62 vs 7, Overkill 22 vs 4). Decide with the size logic in M3.
 - Log in with a 6-digit email code instead of an email link (Supabase supports both). A code works the same on the website and in the phone app, and avoids "the link opened in the wrong browser" problems. Decide at M6.
