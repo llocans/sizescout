@@ -1,5 +1,7 @@
 # Messages to stores that block automated reading
 
+> **Project stopped 2026-12-07 after M1 (D-022 in `docs/DECISIONS.md`).** No follow-ups and no Partnerize application. Replies that still arrive need no action.
+
 > Claude drafted these; the developer edits and sends them from their own email.
 > Goal: does the affiliate program cover Latvia, and does the product feed have stock per size?
 > Background: `scraping-tools.md` §4. Log replies at the bottom.
@@ -36,7 +38,7 @@ Thanks,
 
 ## 3. Sports Direct: no email, apply later
 
-**Checked 2026-12-07:** Sports Direct publishes no affiliate email. Its affiliate page (`sportsdirect.com/creator`) only says to apply through **Partnerize**, an affiliate network, and mentions a product feed. sportsdirect.lv has no affiliate link at all. The program has separate versions for European markets, so Latvia may be covered. **Action:** apply on Partnerize once the site is live (M5 public preview). Applying means creating an account and accepting terms, so that's your job. Nothing to send now.
+**Checked 2026-12-07:** Sports Direct publishes no affiliate email. Its affiliate page (`sportsdirect.com/creator`) only says to apply through **Partnerize**, an affiliate network, and mentions a product feed. sportsdirect.lv has no affiliate link at all. The program has separate versions for European markets, so Latvia may be covered. **Action:** apply on Partnerize once the site is live (M5 public preview). Applying means creating an account and accepting terms, so that's your job. Nothing to send now. **Cancelled 2026-12-07** (D-022).
 
 ## 4. Sportland: permission to read stock
 
@@ -58,5 +60,5 @@ Paldies,
 |---|---|---|---|
 | Zalando | 2026-12-07 | | |
 | About You | 2026-12-07 | | |
-| Sports Direct | apply on Partnerize after M5 | | |
+| Sports Direct | not applied (project stopped, D-022) | | |
 | Sportland | 2026-12-07 | | |

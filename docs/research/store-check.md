@@ -1,5 +1,7 @@
 # Store check (Milestone 1)
 
+> **Project stopped 2026-12-07 after M1 (D-022 in `docs/DECISIONS.md`).** The findings below are final.
+
 > Goal: find out which stores we can get reliable data from, and pick 2–3 for the MVP.
 > Test case for every store: **New Balance, men's, EU 47**.
 > **Who does what:** Claude does these checks (built-in browser, small scripts, web lookups) and fills in the table. You decide which stores to pick.
@@ -202,11 +204,11 @@ The four shortlisted stores side by side. Counts: distinct NB styles in stock (D
   - **Overkill** works from GitHub Actions as it stands and has the cleanest data. Few men's EU 47 (4), but 22 one size up and 84 in women's EU 42. It is the natural first collector in M3.
 - **Next candidates:** Sportland (needs a written yes), eapavi.lv (needs a permission email first; few exact sizes, 62 in EU 47½).
 - **Excluded:** Sneakersnstuff (no EU 47 stock, terms need consent), hhv.de and Footshop (block scripts), Andypola (no New Balance), About You (feed gate), Zalando, Sports Direct, NB EU, BSTN, 43einhalb (block scripts; feeds only).
-- **Gate:** Zalando and About You haven't replied (asked 2026-12-07). If still nothing by 2026-12-14, Claude drafts a short follow-up for the developer to send.
+- **Gate:** Zalando and About You haven't replied (asked 2026-12-07). If still nothing by 2026-12-14, Claude drafts a short follow-up for the developer to send. **Cancelled 2026-12-07:** the project stopped (D-022), so no follow-up.
 
 ## Decision
 Developer, 2026-12-07; written down as **D-007** in `docs/DECISIONS.md`.
 - **MVP stores:** **Overkill** (collector on GitHub Actions, built first in M3) and **Boozt** (collector as a scheduled job on the Mac, M4, because Boozt blocks GitHub Actions).
 - **Next candidates:** Sportland (only after a written yes; email sent 2026-12-07, `feed-requests.md` §4), eapavi.lv (permission email first).
 - **Excluded and why:** as in the proposal above.
-- **Feed gate:** Zalando and About You asked 2026-12-07, no reply yet (`feed-requests.md`). Decided before M3 planning; if still nothing on 2026-12-14, Claude drafts a short follow-up for the developer to send.
+- **Feed gate:** Zalando and About You asked 2026-12-07, no reply yet (`feed-requests.md`). Decided before M3 planning; if still nothing on 2026-12-14, Claude drafts a short follow-up for the developer to send. **Cancelled 2026-12-07:** the project stopped (D-022), so no follow-up.
