@@ -4,7 +4,8 @@
 // and checks the count against the store's own size filter. Run:
 //   node spikes/boozt/spike.ts
 
-import { createPoliteClient, USER_AGENT, type FetchOutcome } from "../lib/polite.ts";
+import { describeFailure } from "../lib/describe.ts";
+import { createPoliteClient, USER_AGENT } from "../lib/polite.ts";
 import { parseRobots, type RobotsPolicy } from "../lib/robots.ts";
 import { whereAreWe } from "../lib/where.ts";
 import { readListPage, type Colorway, type ListPage } from "./listing.ts";
@@ -35,24 +36,6 @@ type SearchResult = {
 const client = createPoliteClient({ minGapMs: 10_000 });
 let robots: RobotsPolicy | undefined;
 let requests = 0;
-
-function describeFailure(outcome: FetchOutcome): string {
-  if (outcome.kind === "network-error") return `network error: ${outcome.message}`;
-  if (outcome.kind === "redirect-not-followed") return `${outcome.status} redirect to ${outcome.to} (${outcome.reason})`;
-  const title = /<title[^>]*>([^<]*)<\/title>/i.exec(outcome.body)?.[1]?.trim();
-  const wait = outcome.retryAfter ? ` · Retry-After: ${outcome.retryAfter}` : "";
-  return `HTTP ${outcome.status}${title ? ` · page title: ${title}` : ""}${wait} · page says: ${visibleText(outcome.body)}`;
-}
-
-// The refusal page's own words, short: they may say why (rate limit, bot check, ban).
-function visibleText(html: string): string {
-  const text = html
-    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return text.length > 300 ? `${text.slice(0, 300)}…` : text || "(nothing)";
-}
 
 async function fetchPage(url: string): Promise<{ page?: ListPage; problem?: string }> {
   const verdict = robots?.check(url);
