@@ -1,0 +1,9 @@
+{
+  "name": "sizescout-spikes",
+  "private": true,
+  "description": "Throwaway experiments. Never import from here.",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  }
+}
