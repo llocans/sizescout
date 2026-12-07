@@ -132,3 +132,16 @@
 - **Why:** The store choice should rest on a number, not a gut feeling (ROADMAP M1). Each visitor searches one size, but SizeScout serves men and women; a store strong in big men's sizes can be weak in big women's sizes, so we count one hard size of each. Store terms vary too much in wording and strength for one fixed rule; the developer wanted to judge each one. Counting styles rather than listings matches what a visitor sees as "different shoes".
 - **Considered:** Treating any "no automated access" clause as a no (safest, but could rule out most stores before we know their value); letting robots.txt alone decide (more legal risk); counting men's sizes only (hides how a store serves women); women's EU 43 (counts near zero everywhere, hard to compare) or EU 41.5 (too easy to find to say much).
 - **Revisit when:** slice 7 of M1 picks the stores (D-007), or if the counts turn out to be near zero everywhere.
+
+### D-020 — Store terms: decided per store for the M1 shortlist
+- **Date:** 2026-12-07
+- **Decision:** Shortlist for the M1 spikes: **Boozt** (go ahead, pages only), **Overkill** (go ahead, facts only: name, size, price, stock and a link; no images or descriptions), **Sportland** (kept, but no script before Sportland agrees in writing; permission email drafted), **eapavi.lv** as reserve (ask permission first, only if a store above drops out). Out for now: Sneakersnstuff, hhv.de, Footshop, Andypola, About You (feed gate).
+- **Why:** Boozt's and Overkill's terms say nothing about automated reading (Overkill's legal notice only forbids reusing its images and texts). Sportland's e-commerce terms (§12.1 iii) explicitly forbid scripts, robots and crawlers; reading anyway would be a knowing breach (they can block us any time; EU database-right risk, C-762/19), and hiding the script is ruled out (D-019). eapavi.lv's terms (§IX.1) need consent for commercial use of its content. Counts and quotes: `docs/research/store-check.md`.
+- **Considered:** Reading Sportland openly despite its terms (the developer asked whether it could be done safely: not by any technique; the only safe route is permission). Dropping Sportland (it has the second-best counts and works from GitHub Actions, so worth asking).
+- **Revisit when:** Sportland or eapavi.lv answer, or slice 7 picks the MVP stores (D-007).
+
+### D-021 — Claude deletes merged branches without asking
+- **Date:** 2026-12-07
+- **Decision:** When a branch is merged into `main` and won't be used again, Claude deletes it locally and on GitHub without asking. Branches with unmerged work, or an unclear future, still need the developer's OK. Pushing and merging stay as before (ask; M1 branches may be pushed without asking).
+- **Why:** The developer's instruction: merged branches are clutter, and asking each time adds nothing.
+- **Considered:** Keeping CLAUDE.md's "ask before deleting branches" for every branch.

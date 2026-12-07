@@ -78,7 +78,7 @@ pnpm workspaces + Turborepo · TypeScript (strict) · Next.js (App Router) + Rea
 - Commit messages follow Conventional Commits: `feat: add size table for New Balance`, `fix: ...`, `test: ...`, `docs: ...`, `chore: ...`.
 - Small commits. Run `pnpm check` before committing.
 - Open pull requests with `gh pr create`; link the issue (`Closes #12`).
-- Ask before pushing, merging, or deleting branches.
+- Ask before pushing or merging. Delete branches that are merged and won't be used again without asking; ask for any other branch (D-021).
 
 ## Tracking
 - New decision → add an entry to `docs/DECISIONS.md`.
