@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Secrets: every .env file except the example (D-008)
+.env
+.env.*
+!.env.example
+
+# Build output and caches
+.next/
+.turbo/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Test output (Playwright, from M5)
+playwright-report/
+test-results/
+
+# Local deploy settings
+.vercel/
+
+# Logs
+*.log
+
+# Claude Code: personal settings, private notes and temporary worktree copies
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
