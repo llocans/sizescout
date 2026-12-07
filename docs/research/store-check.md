@@ -182,12 +182,31 @@ Out for now: Sneakersnstuff (no EU 47 stock, terms need consent), hhv.de and Foo
 **Terms questions for the developer** (record the answers here):
 - **Boozt:** terms silent. Go ahead with polite reading? **Developer, 2026-12-07: go ahead** (pages only, our usual pace).
 - **Overkill:** terms silent on reading; legal notice forbids reusing images and texts. Go ahead, showing only name, size, price, stock and a link? **Developer, 2026-12-07: go ahead, facts only** (no images or descriptions; every result links to Overkill).
-- **Sportland:** terms forbid scripts. Ask for written permission (Claude drafts the email), or drop? **Developer, 2026-12-07: wants to keep Sportland.** Permission email drafted in `feed-requests.md` §4; final call pending.
+- **Sportland:** terms forbid scripts. Ask for written permission (Claude drafts the email), or drop? **Developer, 2026-12-07: wants to keep Sportland.** Permission email (`feed-requests.md` §4) sent 2026-12-07; waiting for the reply.
 - **eapavi.lv (reserve):** commercial use needs consent. Go ahead while SizeScout is non-commercial, ask first, or drop? **Developer, 2026-12-07: ask first, only if it's needed** (stays reserve; permission email before any spike).
 
-## Decision
-- **MVP stores:** _(2–3)_
-- **Next candidates:**
-- **Excluded and why:**
+## Comparison (slice 7, 2026-12-07)
 
-→ Copy the decision into `docs/DECISIONS.md` as D-007.
+The four shortlisted stores side by side. Counts: distinct NB styles in stock (D-019). Laptop and Actions: how many runs got all their data.
+
+| Store | Men's EU 47 / women's EU 42 | Next size up | Laptop | GitHub Actions | Terms (D-020) | Style code | Data and effort per run | What it still needs |
+|---|---|---|---|---|---|---|---|---|
+| **Boozt** | **31 / 101** | — | yes, 4 of 4 runs | **no**: Cloudflare bot check, 2 of 10 runs got through | go ahead, pages only | yes, from the image file name | JSON inside 10 list pages: 11 requests, about 2 minutes at 10 s | a fallback for Actions: Mac job (M4), Boozt letting our named script through, or a feed |
+| **Overkill** | 4 / 84 | EU 47.5: 22 | yes, 2 of 2 | **yes**, 3 of 3 spike runs (and 2 of 2 probe runs) | go ahead, facts only | yes, title or tag | `products.json`: 2 requests, about 10 s; the cleanest data | Latvian VAT: from the US prices come without it (M3) |
+| **Sportland** | 27 / 41 | — | yes (probe) | yes (probe, 2 of 2) | **no script without a written yes**; email sent 2026-12-07, no reply yet | yes, SKU | GraphQL, answers take about 14 s | Sportland's written yes |
+| eapavi.lv (reserve) | 7 / 8 | EU 47½: 62 | yes (probe) | yes (probe, 2 of 2) | ask first: commercial use needs consent | yes, in the product name | data in JavaScript (`window.__NUXT__`), harder to read | a permission email, then a spike |
+
+## Proposal (Claude, 2026-12-07; accepted by the developer the same day)
+- **MVP stores: Boozt + Overkill.** Sportland becomes the third only with its written yes; without one, two stores are within M1's "2–3".
+  - **Boozt** has by far the most stock (31 / 101), the reason SizeScout is useful for EU 47 at all. It can't be read from GitHub Actions, so its fallback is the **Mac job** (`launchd`, built in M4; the laptop already works). Asking Boozt to let our named script through can run alongside; a feed can replace the Mac job later.
+  - **Overkill** works from GitHub Actions as it stands and has the cleanest data. Few men's EU 47 (4), but 22 one size up and 84 in women's EU 42. It is the natural first collector in M3.
+- **Next candidates:** Sportland (needs a written yes), eapavi.lv (needs a permission email first; few exact sizes, 62 in EU 47½).
+- **Excluded:** Sneakersnstuff (no EU 47 stock, terms need consent), hhv.de and Footshop (block scripts), Andypola (no New Balance), About You (feed gate), Zalando, Sports Direct, NB EU, BSTN, 43einhalb (block scripts; feeds only).
+- **Gate:** Zalando and About You haven't replied (asked 2026-12-07). If still nothing by 2026-12-14, Claude drafts a short follow-up for the developer to send.
+
+## Decision
+Developer, 2026-12-07; written down as **D-007** in `docs/DECISIONS.md`.
+- **MVP stores:** **Overkill** (collector on GitHub Actions, built first in M3) and **Boozt** (collector as a scheduled job on the Mac, M4, because Boozt blocks GitHub Actions).
+- **Next candidates:** Sportland (only after a written yes; email sent 2026-12-07, `feed-requests.md` §4), eapavi.lv (permission email first).
+- **Excluded and why:** as in the proposal above.
+- **Feed gate:** Zalando and About You asked 2026-12-07, no reply yet (`feed-requests.md`). Decided before M3 planning; if still nothing on 2026-12-14, Claude drafts a short follow-up for the developer to send.

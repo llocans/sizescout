@@ -33,12 +33,12 @@
 **Head start (2026-12-07):** competitor check done (`docs/research/competitors.md`); smoke test of 16 stores done (`docs/research/store-check.md`): big stores block, Boozt and Sportland look strong.
 
 - [x] Fill in `docs/research/store-check.md` for every candidate store (done 2026-12-07, PRs #8 and #9: reachability from Actions, terms, style codes, data sources, counts)
-- [ ] For the most promising 3–4: a small throwaway script in `spikes/<store>/spike.ts` that fetches New Balance shoes in one size and prints name, style code, size, price, stock. It runs with plain Node (`node spikes/<store>/spike.ts`: Node 26 runs TypeScript files and has `fetch` built in), so nothing needs installing before M2. A store that only works with a real browser (Playwright) needs a new dependency (ask first) and scores lower: slower, heavier, more often blocked
-- [ ] Run each promising spike **once from a GitHub Action** as well as from your laptop. Many stores block cloud servers, and the real collectors will run on GitHub Actions. Simplest setup: a workflow that runs on every push to a `spike/...` branch (a manual "Run workflow" button only appears once the file is on `main`). The repo is public, so the run's output is too: print product data only, never anything secret
-- [ ] If a good store blocks GitHub Actions, try the fallbacks in this order: (1) its affiliate feed, (2) a **scheduled job on your own Mac** (macOS `launchd` runs the collector every few hours from your home internet; the Mac must be awake at run time), (3) drop the store. Not a GitHub "self-hosted runner": GitHub advises against those on public repos, because a stranger's pull request could run code on your computer
+- [x] For the most promising 3–4: a small throwaway script in `spikes/<store>/spike.ts` that fetches New Balance shoes in one size and prints name, style code, size, price, stock. It runs with plain Node (`node spikes/<store>/spike.ts`: Node 26 runs TypeScript files and has `fetch` built in), so nothing needs installing before M2. A store that only works with a real browser (Playwright) needs a new dependency (ask first) and scores lower: slower, heavier, more often blocked (done 2026-12-07 for Boozt, PR #11, and Overkill, PR #12; Sportland and eapavi.lv need the store's permission first)
+- [x] Run each promising spike **once from a GitHub Action** as well as from your laptop. Many stores block cloud servers, and the real collectors will run on GitHub Actions. Simplest setup: a workflow that runs on every push to a `spike/...` branch (a manual "Run workflow" button only appears once the file is on `main`). The repo is public, so the run's output is too: print product data only, never anything secret (Boozt: 2 of 10 Actions runs got through; Overkill: 3 of 3)
+- [x] If a good store blocks GitHub Actions, try the fallbacks in this order: (1) its affiliate feed, (2) a **scheduled job on your own Mac** (macOS `launchd` runs the collector every few hours from your home internet; the Mac must be awake at run time), (3) drop the store. Not a GitHub "self-hosted runner": GitHub advises against those on public repos, because a stranger's pull request could run code on your computer (Boozt → scheduled job on the Mac, built in M4; D-007)
 - [x] Check affiliate programs / official product feeds for each store (done 2026-12-07 from third-party listings; Latvia coverage mostly unconfirmed; no feed picked yet). If you pick a feed, read its terms: if it requires affiliate links, the site counts as commercial and Vercel's free plan no longer fits (PLAN §14). Decide hosting before M3
-- [ ] **Zalando and About You (decision gate before M3):** they block automated reading, so the only way in is their cooperation. Ask both whether a partner/affiliate program covers Latvia, whether the product feed has stock per size, and what a site needs for approval (Claude drafts, you send). If yes: include them properly. If no: stores that allow us + one-click links that open Zalando/About You pre-filtered, or rethink the idea
-- [ ] Decide the MVP stores by the numbers (how many New Balance styles each store has in stock in men's EU 47, and in one women's size) → write it in `DECISIONS.md`
+- [ ] **Zalando and About You (decision gate before M3):** they block automated reading, so the only way in is their cooperation. Ask both whether a partner/affiliate program covers Latvia, whether the product feed has stock per size, and what a site needs for approval (Claude drafts, you send). If yes: include them properly. If no: stores that allow us + one-click links that open Zalando/About You pre-filtered, or rethink the idea (emails sent 2026-12-07, no reply yet; if still nothing on 2026-12-14, Claude drafts a follow-up)
+- [x] Decide the MVP stores by the numbers (how many New Balance styles each store has in stock in men's EU 47, and in one women's size) → write it in `DECISIONS.md` (D-007, 2026-12-07: Overkill + Boozt)
 
 **Done when:** 2–3 stores chosen, each with a spike script that gets real data, from your laptop and from where the collectors will run (GitHub Actions, or the chosen fallback).
 **You'll learn:** how websites load data (browser developer tools → Network tab), JSON, `robots.txt`, what makes scraping hard.
@@ -75,7 +75,7 @@
 - [ ] PGlite set up for tests that need a database (new dependency: confirm first, D-014)
 - [ ] Database tables (see `PLAN.md §4` for the shape): models, styles/colorways, offers (a style at a store), sizes in stock, prices, collector runs
 - [ ] Row level security switched **on** for every table, with no public rules (D-009)
-- [ ] First collector built properly in `packages/collectors/src/stores/<store>/` (turn the M1 spike into real code + fixtures + tests)
+- [ ] First collector (Overkill, D-007) built properly in `packages/collectors/src/stores/<store>/` (turn the M1 spike into real code + fixtures + tests). From a US runner its prices come without VAT: decide how to show Latvian prices (D-007)
 - [ ] Run it by hand → data in the database
 - [ ] Plain search page: brand + men's/women's + size → list of in-stock results with price, link and "checked X hours ago" (model filter comes in M4, D-016)
 
@@ -92,8 +92,9 @@
 - [ ] Product matching by style code in `packages/shared/matching`, test-first
 - [ ] Model list with matching rules per brand (which model a style code belongs to), test-first; unmatched styles logged as "unassigned" (D-016)
 - [ ] Optional model/series filter on the search page
-- [ ] Stores #2 and #3 via `/new-store`
+- [ ] Store #2 (Boozt) and #3 (Sportland, only after its written yes) via `/new-store` (D-007)
 - [ ] Collector timer: GitHub Actions on a schedule, every 6 hours, on an odd minute (e.g. `17 */6 * * *`): runs at the top of the hour get delayed or dropped more often. Note: GitHub switches off scheduled workflows in a public repo after 60 days with no commits; the "no successful run in 12 hours" warning below catches that
+- [ ] Boozt's collector runs as a scheduled job on the Mac (`launchd`, from the home connection), not on GitHub Actions: Boozt's bot check refuses Actions (D-007). The Mac must be awake at run times; the 12-hour warning below catches missed runs
 - [ ] Health report per run + warning when a store returns 0 products or fails, **and** when there has been no successful run for 12 hours
 - [ ] Price history: save a new row only when a price or stock changes, not on every run (shown later, stored now). The free database holds 500 MB
 
