@@ -185,6 +185,25 @@ Out for now: Sneakersnstuff (no EU 47 stock, terms need consent), hhv.de and Foo
 - **Sportland:** terms forbid scripts. Ask for written permission (Claude drafts the email), or drop? **Developer, 2026-12-07: wants to keep Sportland.** Permission email drafted in `feed-requests.md` §4; final call pending.
 - **eapavi.lv (reserve):** commercial use needs consent. Go ahead while SizeScout is non-commercial, ask first, or drop? **Developer, 2026-12-07: ask first, only if it's needed** (stays reserve; permission email before any spike).
 
+## Comparison (slice 7, 2026-12-07)
+
+The four shortlisted stores side by side. Counts: distinct NB styles in stock (D-019). Laptop and Actions: how many runs got all their data.
+
+| Store | Men's EU 47 / women's EU 42 | Next size up | Laptop | GitHub Actions | Terms (D-020) | Style code | Data and effort per run | What it still needs |
+|---|---|---|---|---|---|---|---|---|
+| **Boozt** | **31 / 101** | — | yes, 4 of 4 runs | **no**: Cloudflare bot check, 2 of 10 runs got through | go ahead, pages only | yes, from the image file name | JSON inside 10 list pages: 11 requests, about 2 minutes at 10 s | a fallback for Actions: Mac job (M4), Boozt letting our named script through, or a feed |
+| **Overkill** | 4 / 84 | EU 47.5: 22 | yes, 2 of 2 | **yes**, 3 of 3 spike runs (and 2 of 2 probe runs) | go ahead, facts only | yes, title or tag | `products.json`: 2 requests, about 10 s; the cleanest data | Latvian VAT: from the US prices come without it (M3) |
+| **Sportland** | 27 / 41 | — | yes (probe) | yes (probe, 2 of 2) | **no script without a written yes**; email drafted, not sent | yes, SKU | GraphQL, answers take about 14 s | Sportland's written yes |
+| eapavi.lv (reserve) | 7 / 8 | EU 47½: 62 | yes (probe) | yes (probe, 2 of 2) | ask first: commercial use needs consent | yes, in the product name | data in JavaScript (`window.__NUXT__`), harder to read | a permission email, then a spike |
+
+## Proposal (Claude, 2026-12-07; the developer picks)
+- **MVP stores: Boozt + Overkill.** Sportland becomes the third only with its written yes; without one, two stores are within M1's "2–3".
+  - **Boozt** has by far the most stock (31 / 101), the reason SizeScout is useful for EU 47 at all. It can't be read from GitHub Actions, so its fallback is the **Mac job** (`launchd`, built in M4; the laptop already works). Asking Boozt to let our named script through can run alongside; a feed can replace the Mac job later.
+  - **Overkill** works from GitHub Actions as it stands and has the cleanest data. Few men's EU 47 (4), but 22 one size up and 84 in women's EU 42. It is the natural first collector in M3.
+- **Next candidates:** Sportland (needs a written yes), eapavi.lv (needs a permission email first; few exact sizes, 62 in EU 47½).
+- **Excluded:** Sneakersnstuff (no EU 47 stock, terms need consent), hhv.de and Footshop (block scripts), Andypola (no New Balance), About You (feed gate), Zalando, Sports Direct, NB EU, BSTN, 43einhalb (block scripts; feeds only).
+- **Gate:** Zalando and About You haven't replied (asked 2026-12-07). If still nothing by 2026-12-14, Claude drafts a short follow-up for the developer to send.
+
 ## Decision
 - **MVP stores:** _(2–3)_
 - **Next candidates:**
