@@ -3,9 +3,9 @@
 > Living status of the project. `/wrap-up` updates it at the end of each session. The session-start hook shows the "Now" section to Claude automatically, so keep it short and current.
 
 ## Now
-- **Milestone:** M0 — Kickoff (kit reviewed, milestones walked through, private commit email on, `sizescout.eu` bought at Porkbun 2026-12-07)
-- **Status:** M0 done 2026-12-07: first commit pushed to the public repo `llocans/sizescout`. Waiting for feed replies from Zalando and About You (sent 2026-12-07)
-- **Next step:** run `/finish-milestone` for M0 if wanted, then start M1 in a new chat: plan mode (Opus 5.5 xhigh or Fable 5.2 high) → `/plan-milestone M1`. From now on every change goes through a branch + pull request
+- **Milestone:** M1 — Store check (plan: `docs/plans/M1-store-check.md`, issues #1–#6, label `M1`)
+- **Status:** in progress since 2026-12-07. Plan approved; timebox 3 working sessions, hard stop 2026-12-14. Waiting for feed replies from Zalando and About You (sent 2026-12-07)
+- **Next step:** merge the `docs: plan M1` pull request, then **slice 1** (issue #1, branch `spike/probe`) in a new chat: can the candidate stores be reached from GitHub Actions?
 - **Blockers:** none. M3+ depends on the feed answers (decision gate)
 
 ## Open threads
@@ -20,6 +20,11 @@
 
 ## Session log
 > Newest first. 3–6 short lines per session: what was done, what was learned, what's next.
+
+### 2026-12-07 — M1 planned
+- `/plan-milestone M1`: 7 slices (probe from GitHub Actions first, then desk research + shortlist, one spike per store, then the pick). Plan in `docs/plans/M1-store-check.md`; issues #1–#6 with label `M1` (slice 6 gets an issue only if the shortlist has 4 stores).
+- Developer's choices: store terms decided per store; women's EU 42 counted next to men's EU 47 (D-019); Claude may push M1 branches, create issues and open PRs without asking (merging stays with the developer).
+- Next: merge the plan PR, then slice 1 in a fresh chat.
 
 ### 2026-12-07 — Pre-commit check, domain, first push
 - Checked every file before going public: no secrets; `.gitignore` now also skips Claude Code's local files; START-HERE removed; D-017 reworded ("developer leads, Claude implements"); city name removed from research notes.
