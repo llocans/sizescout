@@ -33,15 +33,26 @@ function isTinyScriptOnlyPage(body: string, bytes: number): boolean {
 
 const mentionsNewBalance = (body: string) => /new[\s_-]?balance/i.test(body);
 
-export function readOutcome(outcome: FetchOutcome, expect: Expect, expectNewBalance: boolean): Reading {
+// A redirect to a country version keeps the page's own name (/collections/new-balance →
+// /en-eu/collections/new-balance); one to the homepage or a consent page doesn't.
+function landedElsewhere(requestedUrl: string, finalUrl: string): boolean {
+  if (finalUrl === requestedUrl) return false;
+  const lastPart = new URL(requestedUrl).pathname.split("/").filter(Boolean).at(-1) ?? "";
+  return !new URL(finalUrl).pathname.includes(lastPart);
+}
+
+export function readOutcome(requestedUrl: string, outcome: FetchOutcome, expect: Expect, expectNewBalance: boolean): Reading {
   if (outcome.kind === "network-error") {
     return { level: "blocked", note: `no answer (${outcome.message})` };
   }
-  const { status, body, bytes, contentType } = outcome;
+  if (outcome.kind === "redirect-not-followed") {
+    return { level: "check", note: `redirect not followed: ${outcome.reason} (${outcome.to})` };
+  }
+  const { status, body, bytes, contentType, finalUrl } = outcome;
   const marker = botCheckMarker(body, bytes);
 
-  if (status === 403 || status === 429 || status >= 500) {
-    const names: Record<number, string> = { 403: "refused", 429: "too many requests" };
+  if (status === 403 || status === 429 || status === 451 || status >= 500) {
+    const names: Record<number, string> = { 403: "refused", 429: "too many requests", 451: "unavailable for legal reasons" };
     const what = names[status] ?? "server error";
     return { level: "blocked", note: marker ? `${what}: ${marker}` : what };
   }
@@ -57,6 +68,12 @@ export function readOutcome(outcome: FetchOutcome, expect: Expect, expectNewBala
   }
   if (expect === "text" && contentType.includes("html")) {
     return { level: "check", note: "robots.txt came back as a web page" };
+  }
+  if (expect === "html" && !contentType.includes("html")) {
+    return { level: "check", note: `expected a web page, got ${contentType || "no content type"}` };
+  }
+  if (landedElsewhere(requestedUrl, finalUrl)) {
+    return { level: "check", note: "redirected to a different page" };
   }
   if (expectNewBalance && !mentionsNewBalance(body)) {
     return { level: "check", note: "page doesn't mention New Balance (built by JavaScript?)" };

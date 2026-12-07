@@ -7,6 +7,8 @@ name: Spike
 on:
   push:
     branches: ["spike/**"]
+    # Each run asks every store again, so a docs-only push doesn't start one.
+    paths: ["spikes/**", ".github/workflows/spike.yml"]
   # The "Run workflow" button appears once this file is on main (re-checks in M3/M4).
   workflow_dispatch:
     inputs:

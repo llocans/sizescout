@@ -1,12 +1,13 @@
 // Answers "may we fetch this address?" from a store's robots.txt, the way Google
 // reads it: rules for our own name if any, else the `*` rules; the longest matching
-// rule wins; on a tie, Allow wins; no matching rule means allowed.
+// rule wins; on a tie, Allow wins; no matching rule means allowed. Also reads
+// Crawl-delay (Google ignores it, but it's the store asking us to slow down).
 
 type Rule = { allow: boolean; pattern: string; regex: RegExp };
-type Group = { agents: string[]; rules: Rule[] };
+type Group = { agents: string[]; rules: Rule[]; crawlDelaySeconds?: number };
 
 export type RobotsVerdict = { allowed: boolean; rule?: string };
-export type RobotsPolicy = { check: (url: string) => RobotsVerdict };
+export type RobotsPolicy = { check: (url: string) => RobotsVerdict; crawlDelayMs?: number };
 
 function patternToRegex(pattern: string): RegExp {
   const endsHere = pattern.endsWith("$");
@@ -39,6 +40,9 @@ function parseGroups(text: string): Group[] {
       continue;
     }
     previousWasAgent = false;
+    if (field === "crawl-delay" && current && Number.isFinite(Number(value))) {
+      current.crawlDelaySeconds = Number(value);
+    }
     // An empty Disallow means "nothing is forbidden", so it adds no rule.
     if ((field === "allow" || field === "disallow") && current && value) {
       current.rules.push({ allow: field === "allow", pattern: value, regex: patternToRegex(value) });
@@ -53,6 +57,8 @@ export function parseRobots(text: string, ourName: string): RobotsPolicy {
   const ours = groups.filter((group) => group.agents.includes(name));
   const chosen = ours.length > 0 ? ours : groups.filter((group) => group.agents.includes("*"));
   const rules = chosen.flatMap((group) => group.rules);
+  const delays = chosen.flatMap((group) => (group.crawlDelaySeconds === undefined ? [] : [group.crawlDelaySeconds]));
+  const crawlDelayMs = delays.length > 0 ? Math.max(...delays) * 1000 : undefined;
 
   function check(url: string): RobotsVerdict {
     const { pathname, search } = new URL(url);
@@ -69,7 +75,7 @@ export function parseRobots(text: string, ourName: string): RobotsPolicy {
     return { allowed: best.allow, rule: `${best.allow ? "Allow" : "Disallow"}: ${best.pattern}` };
   }
 
-  return { check };
+  return { check, crawlDelayMs };
 }
 
 /** For a store without robots.txt (404): the standard says everything is allowed. */

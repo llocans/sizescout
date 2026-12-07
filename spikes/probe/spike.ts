@@ -38,6 +38,9 @@ async function whereAreWe(): Promise<string> {
 
 function rowFrom(kind: Row["kind"], url: string, outcome: FetchOutcome, level: Level, note: string): Row {
   if (outcome.kind === "network-error") return { kind, url, level, status: "—", ms: outcome.ms, note };
+  if (outcome.kind === "redirect-not-followed") {
+    return { kind, url, level, status: String(outcome.status), ms: outcome.ms, note };
+  }
   return {
     kind,
     url,
@@ -70,9 +73,10 @@ async function probeStore(store: Store): Promise<Row[]> {
   const client = createPoliteClient({ minGapMs: store.minGapMs });
   const robotsUrl = new URL("/robots.txt", store.origin).href;
   const robotsOutcome = await client.get(robotsUrl);
-  const robotsReading = readOutcome(robotsOutcome, "text", false);
+  const robotsReading = readOutcome(robotsUrl, robotsOutcome, "text", false);
   const rows = [rowFrom("robots", robotsUrl, robotsOutcome, robotsReading.level, robotsReading.note)];
   const policy = robotsPolicyFrom(robotsOutcome, robotsReading.level);
+  if (policy) client.useRobots(policy);
 
   for (const target of store.targets) {
     const skip = (note: string) => rows.push({ kind: target.kind, url: target.url, level: "skipped", status: "—", note });
@@ -90,7 +94,7 @@ async function probeStore(store: Store): Promise<Row[]> {
       continue;
     }
     const outcome = await client.get(target.url);
-    const reading = readOutcome(outcome, target.expect, target.expectNewBalance);
+    const reading = readOutcome(target.url, outcome, target.expect, target.expectNewBalance);
     const note = [reading.note, summarize(target, outcome, reading.level)].filter(Boolean).join("; ");
     rows.push(rowFrom(target.kind, target.url, outcome, reading.level, note));
   }
@@ -113,6 +117,7 @@ function printRows(store: Store, rows: Row[]): void {
 }
 
 function storeVerdict(rows: Row[]): string {
+  if (rows.every((row) => row.kind === "robots" || row.level === "skipped")) return "no page fetched";
   const asked = rows.filter((row) => row.level !== "skipped");
   if (asked.every((row) => row.level === "blocked")) return "blocked";
   if (asked.some((row) => row.level === "blocked")) return "partly blocked";
